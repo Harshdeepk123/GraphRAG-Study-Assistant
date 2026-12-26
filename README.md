@@ -1,102 +1,128 @@
 # GraphRAG Study Assistant
 
-A retrieval-augmented generation system that combines **vector similarity
-search** with **knowledge graph traversal** — going beyond plain RAG, which
-only ever finds passages that are textually/semantically close to the query.
+An AI-powered study assistant that combines **Retrieval-Augmented Generation (RAG)** with **Knowledge Graphs** to provide context-aware answers to user queries. It integrates semantic vector search and graph-based retrieval to discover relevant information beyond traditional similarity search.
 
-## Why GraphRAG instead of plain RAG
+## 🚀 Features
 
-Plain RAG misses relevant content when the wording doesn't overlap. Example:
-ask *"How do I stop my model from overfitting?"* — plain vector search might
-miss "Data Augmentation" if the query doesn't closely match that passage's
-wording. GraphRAG catches it anyway, because the knowledge graph has an
-explicit `addressed by` edge from "Overfitting vs Underfitting" to
-"Data Augmentation" — so it gets pulled in via graph traversal even though
-vector similarity alone wouldn't rank it highly.
+- **Semantic Search:** Uses Sentence Transformers to generate text embeddings and FAISS for efficient similarity-based retrieval.
+- **Knowledge Graph Retrieval:** Uses NetworkX to explore relationships between concepts and retrieve additional relevant information through one-hop graph traversal.
+- **AI-Powered Answers:** Integrates Claude API to generate context-aware responses using retrieved information.
+- **Fallback Answer Generation:** Provides extractive answers when the Claude API is not configured.
+- **Interactive Knowledge Graph:** Visualizes relationships between concepts using PyVis.
+- **Retrieval Visualization:** Displays retrieval scores and relevant information using Plotly.
+- **Interactive Interface:** Built with Streamlit for an easy-to-use study experience.
 
-This mirrors real GraphRAG systems (e.g. Microsoft's GraphRAG research),
-just at a scale you can build, run, and fully explain in an interview.
+## 🛠️ Tech Stack
 
-## Architecture
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| Streamlit | User interface |
+| Sentence Transformers | Text embeddings |
+| FAISS | Vector similarity search |
+| NetworkX | Knowledge graph traversal |
+| Claude API | Answer generation |
+| PyVis | Knowledge graph visualization |
+| Plotly | Retrieval score visualization |
+| NumPy | Numerical operations |
 
+## 🏗️ System Architecture
+
+1. **User Query:** The user submits a question through the Streamlit interface.
+2. **Embedding Generation:** Sentence Transformers converts the query into a vector representation.
+3. **Vector Retrieval:** FAISS retrieves the most relevant knowledge-base passages.
+4. **Graph Expansion:** NetworkX performs one-hop traversal to discover related concepts.
+5. **Context Generation:** Retrieved passages and graph-expanded information are combined.
+6. **Answer Generation:** Claude API generates a context-aware answer, with an extractive fallback if the API is unavailable.
+7. **Visualization:** Relevant passages, knowledge graph connections, and retrieval scores are displayed.
+
+## 📂 Project Structure
+
+```text
+GraphRAG-Study-Assistant/
+│
+├── app.py
+├── data/
+│   ├── knowledge_base.json
+│   └── graph.json
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
-User question
-     │
-     ▼
-Embed query (all-MiniLM-L6-v2) ──► FAISS vector search ──► top-K direct matches
-     │                                                            │
-     │                                                            ▼
-     │                                          1-hop traversal over concept graph
-     │                                          (networkx) from each direct match
-     │                                                            │
-     └──────────────────────► combined context ◄──────────────────┘
-                                      │
-                                      ▼
-                     Claude API (if key set) or extractive fallback
-                                      │
-                                      ▼
-        Streamlit UI: answer + passage cards + interactive graph + score chart
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/USERNAME/GraphRAG-Study-Assistant.git
+cd GraphRAG-Study-Assistant
 ```
 
-The graph itself (`data/graph.json`) encodes relationships between concepts
-— e.g. "Regularization Techniques" `addressed by` "Overfitting vs
-Underfitting", "Transformer Architecture" `built on` "Attention Mechanism".
-Each edge has a labeled relation type, which is shown to the user so every
-graph-expanded result is explainable, not a black box.
-
-## Setup
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+```
 
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# optional — enables fully generated answers instead of extractive fallback
-cp .env.example .env
-# edit .env and add ANTHROPIC_API_KEY, then:
-export ANTHROPIC_API_KEY=your_key_here
+### 4. Configure Claude API (Optional)
 
+Create a `.env` file in the project directory and add:
+
+```env
+ANTHROPIC_API_KEY=your_api_key_here
+```
+
+Without an API key, the application uses its extractive fallback mechanism.
+
+### 5. Run the application
+
+```bash
 streamlit run app.py
 ```
 
-First run downloads the `all-MiniLM-L6-v2` embedding model (~80MB) once.
+Open the local URL displayed in your terminal to access the application.
 
-## Making it your own
+## 📚 Knowledge Base
 
-Two files define everything:
-- `data/knowledge_base.json` — the passages (id, title, content)
-- `data/graph.json` — the relationships between them (source, target, relation)
+The project uses two JSON files:
 
-Swap both for a domain you know — course material, a hobby, product docs —
-and the retrieval + graph traversal logic works unchanged. For a bigger
-upgrade, you could auto-generate the graph edges with an LLM prompted to
-extract relationships from your documents instead of hand-writing them.
+- `knowledge_base.json`: Stores concepts and their associated educational content.
+- `graph.json`: Stores relationships between concepts using labeled edges.
 
-## Interview talking points
+The knowledge base and graph can be customized to support different subjects and learning materials.
 
-- **Why graph traversal on top of vector search**: catches conceptually
-  related content that doesn't share vocabulary with the query — a known
-  limitation of pure embedding similarity.
-- **Why the graph is hand-authored here**: for a small, clean demo it keeps
-  relationships accurate and explainable. At scale, you'd extract entities/
-  relations automatically (e.g. an LLM extraction pass, or an NER pipeline)
-  — worth mentioning as a natural extension.
-- **Why relations are labeled, not just edges**: makes every graph-expanded
-  result auditable — you can always answer "why was this included?"
-- **Extensions to mention**: automatic graph construction from raw documents,
-  multi-hop traversal with decay weighting, combining graph centrality with
-  similarity score for ranking, swapping networkx for Neo4j at scale.
+## 🔮 Future Enhancements
 
-## Project structure
+- Automatic knowledge graph construction from uploaded documents.
+- Multi-hop graph traversal for deeper contextual retrieval.
+- Support for PDF and document-based knowledge extraction.
+- Improved retrieval ranking by combining vector similarity and graph relationships.
+- Integration with larger knowledge graphs and graph databases.
 
-```
-graphrag_project/
-├── app.py                   # Retrieval + graph traversal + generation + UI
-├── data/
-│   ├── knowledge_base.json  # Passages
-│   └── graph.json           # Concept relationships
-├── requirements.txt
-├── .env.example
-└── README.md
-```
+## 👨‍💻 Author
+
+**Harshdeep Kaur**
+
+[GitHub](https://github.com/Harshdeepk123) | [LinkedIn](https://www.linkedin.com/in/harshdeep-kaur06/)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
