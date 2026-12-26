@@ -1,0 +1,20 @@
+{
+  "edges": [
+    {"source": "kb001", "target": "kb009", "relation": "addressed by"},
+    {"source": "kb001", "target": "kb002", "relation": "related to"},
+    {"source": "kb001", "target": "kb012", "relation": "addressed by"},
+    {"source": "kb002", "target": "kb009", "relation": "related to"},
+    {"source": "kb002", "target": "kb008", "relation": "evaluated via"},
+    {"source": "kb001", "target": "kb008", "relation": "evaluated via"},
+    {"source": "kb003", "target": "kb004", "relation": "used to train"},
+    {"source": "kb003", "target": "kb005", "relation": "used to train"},
+    {"source": "kb004", "target": "kb005", "relation": "alternative to"},
+    {"source": "kb005", "target": "kb011", "relation": "built on"},
+    {"source": "kb005", "target": "kb007", "relation": "requires"},
+    {"source": "kb006", "target": "kb007", "relation": "relies on"},
+    {"source": "kb006", "target": "kb005", "relation": "relies on"},
+    {"source": "kb010", "target": "kb004", "relation": "applies to"},
+    {"source": "kb010", "target": "kb005", "relation": "applies to"},
+    {"source": "kb012", "target": "kb009", "relation": "alternative to"}
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "kb001",
+    "title": "Overfitting vs Underfitting",
+    "content": "Overfitting occurs when a model learns the training data too well, including its noise and outliers, causing poor performance on unseen data. It typically shows low training error but high validation error. Underfitting occurs when a model is too simple to capture the underlying pattern, resulting in high error on both training and validation sets. Common fixes for overfitting include regularization (L1/L2), dropout, early stopping, data augmentation, and gathering more training data. Common fixes for underfitting include increasing model complexity, training longer, or reducing regularization strength."
+  },
+  {
+    "id": "kb002",
+    "title": "Bias-Variance Tradeoff",
+    "content": "The bias-variance tradeoff describes the balance between a model's ability to minimize bias (error from overly simplistic assumptions) and variance (error from sensitivity to small fluctuations in training data). High bias models underfit, high variance models overfit. Total expected error can be decomposed into bias squared, variance, and irreducible noise. Ensemble methods like bagging reduce variance, while boosting reduces bias by combining weak learners sequentially."
+  },
+  {
+    "id": "kb003",
+    "title": "Gradient Descent Variants",
+    "content": "Batch gradient descent computes gradients using the entire dataset per update, which is stable but slow for large datasets. Stochastic gradient descent (SGD) updates parameters using one sample at a time, making it fast but noisy. Mini-batch gradient descent is a compromise, using small batches (e.g. 32-256 samples) for both speed and stability. Adaptive optimizers like Adam combine momentum and per-parameter learning rates, generally converging faster than plain SGD on deep networks."
+  },
+  {
+    "id": "kb004",
+    "title": "Convolutional Neural Networks",
+    "content": "CNNs use learnable filters (kernels) that slide across an input to detect local patterns such as edges, textures, and shapes. Early layers detect low-level features while deeper layers combine them into high-level concepts like object parts. Pooling layers (max or average) reduce spatial dimensions and add translation invariance. CNNs are parameter-efficient compared to fully connected networks because filters are shared across spatial locations, making them well suited for image and grid-like data."
+  },
+  {
+    "id": "kb005",
+    "title": "Transformer Architecture",
+    "content": "Transformers rely on self-attention to weigh the relevance of every token relative to every other token in a sequence, removing the need for recurrence. Multi-head attention allows the model to attend to different representation subspaces simultaneously. Positional encodings inject order information since attention itself is permutation-invariant. Transformers scale well with data and compute, which is why they underpin most modern large language models."
+  },
+  {
+    "id": "kb006",
+    "title": "Retrieval-Augmented Generation (RAG)",
+    "content": "RAG combines a retrieval system with a generative language model. Instead of relying solely on knowledge memorized during training, the model first retrieves relevant documents or chunks from an external knowledge base using vector similarity search, then conditions its generated answer on that retrieved context. This reduces hallucination, allows the knowledge base to be updated without retraining, and provides traceable sources for generated answers."
+  },
+  {
+    "id": "kb007",
+    "title": "Embeddings and Vector Similarity",
+    "content": "Embeddings are dense numerical vectors that represent text, images, or other data in a continuous space where semantic similarity corresponds to spatial proximity. Cosine similarity, which measures the angle between two vectors, is commonly used to compare embeddings because it is invariant to vector magnitude. Vector databases such as FAISS, Chroma, and Pinecone index embeddings for fast approximate nearest-neighbor search across millions of items."
+  },
+  {
+    "id": "kb008",
+    "title": "Evaluation Metrics for Classification",
+    "content": "Accuracy measures the fraction of correct predictions but can be misleading on imbalanced datasets. Precision measures how many predicted positives are actually correct, while recall measures how many actual positives were correctly identified. The F1 score is the harmonic mean of precision and recall, useful when a single balanced metric is needed. ROC-AUC evaluates a classifier's ability to distinguish classes across all decision thresholds."
+  },
+  {
+    "id": "kb009",
+    "title": "Regularization Techniques",
+    "content": "L1 regularization (Lasso) adds the absolute value of weights to the loss function, encouraging sparsity by driving some weights to exactly zero. L2 regularization (Ridge) adds the squared value of weights, shrinking them toward zero without eliminating them entirely. Dropout randomly deactivates a fraction of neurons during training, forcing the network to learn redundant, robust representations rather than relying on specific neurons."
+  },
+  {
+    "id": "kb010",
+    "title": "Transfer Learning",
+    "content": "Transfer learning reuses a model pretrained on a large dataset as the starting point for a new, related task with less data. In fine-tuning, some or all of the pretrained layers are updated with a small learning rate on the new task. Feature extraction, by contrast, freezes the pretrained layers and only trains a new classifier head on top. Transfer learning is especially valuable when labeled data for the target task is scarce."
+  },
+  {
+    "id": "kb011",
+    "title": "Attention Mechanism",
+    "content": "Attention computes a weighted sum of value vectors, where the weights are derived from the compatibility between a query and a set of keys, typically via a scaled dot product followed by softmax. This lets a model dynamically focus on the most relevant parts of the input for a given output step. Self-attention applies this within a single sequence, allowing every token to directly attend to every other token regardless of distance, which helps capture long-range dependencies better than recurrent architectures."
+  },
+  {
+    "id": "kb012",
+    "title": "Data Augmentation",
+    "content": "Data augmentation artificially expands a training set by applying label-preserving transformations to existing samples. For images this includes rotation, flipping, cropping, color jitter, and cutout. For text it includes synonym replacement, back-translation, and random insertion or deletion. Augmentation acts as a form of regularization, improving generalization especially when labeled data is limited."
+  }
+]
