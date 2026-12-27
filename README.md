@@ -60,7 +60,7 @@ GraphRAG-Study-Assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/USERNAME/GraphRAG-Study-Assistant.git
+git clone https://github.com/Harshdeepk123/GraphRAG-Study-Assistant.git
 cd GraphRAG-Study-Assistant
 ```
 
